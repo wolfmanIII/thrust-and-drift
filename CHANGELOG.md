@@ -10,6 +10,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.15.1] — 2026-11-25
+
+### Changed
+
+- **Crawler indexing (SEO)** — `index.html` now ships a static semantic fallback inside `<div id="root">` (H1, description, feature list, link to the Field Manual PDF) so search engines see real text in the raw HTML instead of an empty shell. React replaces it on mount; no behaviour change for users. Added `WebApplication` JSON-LD structured data in the `<head>`.
+
+---
+
 ## [2.15.0] — 2026-11-14
 
 ### Added

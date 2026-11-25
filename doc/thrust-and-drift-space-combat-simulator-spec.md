@@ -1525,6 +1525,16 @@ Il RAW non fornisce stat block per i boarder (HG p.125: squadra di 4–12, "la c
 
 **Interpretazioni** (il testo non le definisce): l'Effect del check Gunner non si somma al danno dei canister; la Protection si sottrae dopo il ×10 del pebble; il danno dei canister è fisso (nessun minimo 1 con Effect 6+); soglie Morale da 10 % di perdite; "attacking group" dei colpi mancati = gruppo di chi ha sparato.
 
+### 13.7c Versione 2.15.1 — SEO: fallback HTML statico + JSON-LD ✅ COMPLETATA
+
+**Problema:** l'HTML grezzo di `index.html` conteneva solo `<div id="root"></div>`; Googlebot (fase 1, download HTML) non trovava testo e il dominio, recente, non entrava nella coda di rendering JavaScript → zero pagine indicizzate.
+
+**Scope tecnico implementato (solo `index.html`):**
+
+- Markup semantico statico dentro `#root` (H1, descrizione, elenco funzionalità, link a `/field-manual.pdf`, `<noscript>`); `createRoot` lo sostituisce al mount
+- JSON-LD `WebApplication` (`GameApplication`, gratuito) nel `<head>`
+- Nessuna modifica a logica, store o UI; test invariati (1708 Vitest, 69 e2e)
+
 ### 13.8 Versione 1.6 — Range Massimo Armi ✅ COMPLETATA
 
 **Problema:** le armi sparavano a qualsiasi distanza. CRB p.167 specifica esplicitamente che ogni arma ha un range massimo oltre il quale non può sparare.
