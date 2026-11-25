@@ -25,9 +25,53 @@
     <meta name="twitter:title" content="Thrust &amp; Drift · MgT2e Space Combat Simulator" />
     <meta name="twitter:description" content="Free browser-based VTT for Mongoose Traveller 2e space combat. Vectorial hex map, missiles, EW, point defense, criticals. No install required." />
     <meta name="twitter:image" content="https://tad.nav-fi-3.space/og-image.png" />
+
+    <!-- Structured data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Thrust & Drift",
+      "alternateName": "Thrust and Drift",
+      "url": "https://tad.nav-fi-3.space/",
+      "description": "Free browser-based virtual tabletop for Mongoose Traveller 2e space combat, with Newtonian vectorial movement, hex map, missiles, electronic warfare, point defense, boarding actions and critical hits.",
+      "applicationCategory": "GameApplication",
+      "genre": "Tabletop role-playing game utility",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires JavaScript and a modern browser",
+      "inLanguage": "en",
+      "image": "https://tad.nav-fi-3.space/og-image.png",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Static fallback for crawlers (phase-1 HTML indexing). React replaces the contents of #root on mount. -->
+    <div id="root">
+      <main>
+        <h1>Thrust &amp; Drift — Mongoose Traveller 2e Space Combat Simulator</h1>
+        <p>
+          Thrust &amp; Drift is a free, browser-based virtual tabletop (VTT) for Mongoose Traveller 2e
+          starship combat. It is GM-operated and designed for shared-screen sessions: no install, no
+          account, no server — everything runs locally in your browser.
+        </p>
+        <h2>Features</h2>
+        <ul>
+          <li>Vectorial combat with Newtonian movement (Traveller Companion), plus basic combat mode</li>
+          <li>Hex grid map with pan and zoom, ship tokens, vectors and range bands</li>
+          <li>Missiles, point defense, sandcasters and chaff</li>
+          <li>Electronic warfare: sensor locks, jamming and countermeasures</li>
+          <li>Skirmishes, dogfights and boarding actions with boarder rosters</li>
+          <li>Critical hits, damage tracking and printable battle reports</li>
+          <li>JSON import and export of fleets and battle state</li>
+        </ul>
+        <p>
+          Read the <a href="/field-manual.pdf">Field Manual (PDF)</a> for the complete user guide.
+        </p>
+        <noscript>Thrust &amp; Drift requires JavaScript to run.</noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
