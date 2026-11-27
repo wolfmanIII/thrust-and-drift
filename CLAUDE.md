@@ -76,4 +76,11 @@ Local VTT lite (Virtual Tabletop) for Mongoose Traveller 2e space combat. Implem
   - `codegraph callers <symbol>` / `codegraph callees <symbol>` — who calls this / what this calls
   - `codegraph impact <symbol>` — what breaks if this changes
   - `codegraph affected [files...]` — which test files cover changed source files
+  - `codegraph context <task...>` — task-oriented context: entry points, relationships, code blocks
+  - `codegraph files` — project file tree from the index (alternative to `ls`/`find`)
+  - `codegraph cycles` — circular imports between files (exits 1 if any)
+  - `codegraph implementations <symbol>` — types implementing/extending a class
+- Maintenance: `codegraph sync` (incremental), `codegraph index` (full rebuild — run after a codegraph upgrade, `status` warns when the index was built by an older engine), `codegraph status`, `codegraph unlock` (stale lock).
+- Limitation: Zustand store actions defined inside `create()` (e.g. `fireBoarderCanister`) are not indexed as symbols — use text search for those.
+- Never run `codegraph install` (registers MCP) — CLI-only by choice.
 - Run via Bash (`codegraph <command>`), not as an MCP tool.
