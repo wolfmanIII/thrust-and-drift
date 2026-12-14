@@ -10,6 +10,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [2.15.2] — 2026-12-14
+
+### Fixed
+
+- **Blurry tactical map on HiDPI screens (#56)** — the map and effects canvases were sized in CSS pixels, so screens with `devicePixelRatio` above 1 (and browser zoom) upscaled them. The backing store is now CSS size × DPR with the context scaled, drawing code still works in CSS pixels, effect glows are scaled to match, and a change of DPR at runtime (window moved to another monitor) resizes and redraws. New `components/map/hidpiCanvas.js`, shared by `useCanvasRenderer` and `useCanvasEffects`; new `e2e/hidpi.spec.js`.
+
+---
+
 ## [2.15.1] — 2026-11-25
 
 ### Changed

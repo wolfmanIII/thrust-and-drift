@@ -96,7 +96,8 @@ thrust-and-drift/
     │   │   ├── ShipTooltip.jsx        ← Pannello tooltip nave (React portal)
     │   │   ├── tokenRenderers.js      ← Funzioni draw per navi e missili
     │   │   ├── effectRenderers.js     ← Funzioni draw effetti canvas (laser, burst, plume…)
-    │   │   └── useCanvasEffects.js    ← Hook loop rAF effetti canvas
+    │   │   ├── useCanvasEffects.js    ← Hook loop rAF effetti canvas
+    │   │   └── hidpiCanvas.js         ← Backing store × devicePixelRatio, condiviso dai due hook canvas
     │   ├── modals/
     │   │   ├── Modal.jsx              ← Wrapper modale generico
     │   │   ├── ShipProfileModal.jsx   ← Crea/modifica profilo nave
@@ -1534,6 +1535,18 @@ Il RAW non fornisce stat block per i boarder (HG p.125: squadra di 4–12, "la c
 - Markup semantico statico dentro `#root` (H1, descrizione, elenco funzionalità, link a `/field-manual.pdf`, `<noscript>`); `createRoot` lo sostituisce al mount
 - JSON-LD `WebApplication` (`GameApplication`, gratuito) nel `<head>`
 - Nessuna modifica a logica, store o UI; test invariati (1708 Vitest, 69 e2e)
+
+### 13.7d Versione 2.15.2 — Mappa nitida su schermi HiDPI (#56) ✅ COMPLETATA
+
+**Problema:** canvas mappa ed effetti dimensionati in pixel CSS → sfocati con `devicePixelRatio > 1` (schermi HiDPI, zoom browser).
+
+**Scope tecnico implementato:**
+
+- `components/map/hidpiCanvas.js` — backing store = dimensione CSS × dpr con contesto scalato; il disegno resta in pixel CSS; dimensione logica = `offsetWidth/Height`, mai `canvas.width/height`
+- `effectRenderers.js` — glow via `setGlow` (`shadowBlur` ignora la trasformazione del contesto)
+- Cambio dpr a runtime gestito con media query `resolution`
+- Hit-testing e menu contestuali invariati
+- Test — `hidpiCanvas.test.js`, `e2e/hidpi.spec.js` (1713 Vitest, 72 e2e)
 
 ### 13.8 Versione 1.6 — Range Massimo Armi ✅ COMPLETATA
 

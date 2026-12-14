@@ -9,16 +9,16 @@
 
 | Campo | Valore |
 | --- | --- |
-| **Versione** | 2.15.1 |
+| **Versione** | 2.15.2 |
 | **Branch** | main |
-| **Test** | 1708 Vitest + 69 Playwright e2e |
-| **Ultimo commit** | chore(release): v2.15.1 — SEO: fallback HTML statico + JSON-LD |
+| **Test** | 1713 Vitest + 72 Playwright e2e |
+| **Ultimo commit** | chore(release): v2.15.2 — mappa nitida su schermi HiDPI (#56) |
 
 ---
 
 ## Prossimo task
 
-- **PDF field-manual** — rigenerare con MD2FastPdf/Gotenberg (header versione → 2.15.1)
+- **PDF field-manual** — rigenerare con MD2FastPdf/Gotenberg (header versione → 2.15.2)
 - Issue #28 resta aperta finché non chiusa manualmente (il commit di fix non usa `Fixes #N`). #29, #30, #31, #32, #23, #33, #34, #35, #22, #45, #46, #47, #48, #40, #41, #42, #43 chiuse automaticamente via `Fixes #N`/`Closes #N`. **#39 chiusa manualmente** in v2.10.0. **#38 chiusa manualmente come non applicabile** (v2.11.0).
 - **#21 iterazione 2** (se richiesta) — range/salvo/ammo/traits custom, nuove armi non basate su una entry esistente. Struttura dati attuale (`weaponOverrides` indicizzato per posizione, attivo solo se l'arma è singola nello slot) regge l'iterazione 1 ma andrebbe rivista per selezione multi-istanza (id stabile per arma invece di indice) se si espande oltre il cosmetic+danno. **#21 resta OPEN** (iterazione 1 rilasciata in v2.9.0, non auto-chiusa).
 - **Wishlist CotI ancora aperta** (nessuna in lavorazione): #36 bay missili/torpedo, #37 varianti missili, #44 gestione Power armi Ion (priorità bassa per l'utente), #50 Screens (Angle/Meson/Nuclear Damper), #51 Spinal Mount (dipende da #44 per il power drop), #52 Black Globe (priorità molto bassa per CotI). #43 chiusa (v2.13.0), #49 e #54 chiuse (v2.14.0), #53 e #55 chiuse (v2.15.0).
@@ -27,7 +27,11 @@
 
 ## Cosa è stato fatto nelle ultime sessioni
 
-### Sessione corrente — SEO / indicizzazione Google (v2.15.1)
+### Sessione corrente — mappa HiDPI (v2.15.2, #56)
+
+La mappa era sfocata con `devicePixelRatio > 1`: canvas dimensionati in pixel CSS. Nuovo helper `components/map/hidpiCanvas.js` condiviso dai due hook (`resizeCanvas`, `clearCanvas`, `setGlow`, `observeCanvasSize`): backing store = CSS × dpr, contesto scalato, disegno invariato in pixel CSS; griglia/culling usano `offsetWidth/Height`. Due trappole: `shadowBlur` ignora la trasformazione (da qui `setGlow` in `effectRenderers.js`); un cambio di solo dpr non fa scattare il `ResizeObserver` (media query `resolution`, riarmata a ogni cambio). Nell'e2e del cambio dpr a runtime serve un contesto senza emulazione viewport e `clearDeviceMetricsOverride`: l'override CDP non emette l'evento `change`. Non verificato a occhio su monitor HiDPI reale.
+
+### Sessione precedente — SEO / indicizzazione Google (v2.15.1)
 
 `site:tad.nav-fi-3.space` non restituiva pagine: l'HTML grezzo aveva solo `<div id="root"></div>` (nessun testo), quindi Googlebot fase 1 vedeva un guscio vuoto e il dominio nuovo non otteneva la coda di rendering JS. Fix solo in `index.html`: fallback semantico statico dentro `#root` (H1, descrizione, feature list, link a `field-manual.pdf`) + JSON-LD `WebApplication` nel `<head>`. `createRoot` svuota `#root` al mount, quindi nessun impatto sull'app (verificato con test jsdom temporaneo, poi rimosso). Dopo il deploy: richiedere l'indicizzazione da Search Console; controllo rapido `curl -s https://tad.nav-fi-3.space | grep '<h1>'`. Nessun test nuovo (1708 Vitest + 69 e2e invariati). Patch bump: nessuna feature utente.
 
