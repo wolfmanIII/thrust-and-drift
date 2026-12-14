@@ -5,6 +5,8 @@
  * // Spec §13.4 — Canvas Visual Effects
  */
 
+import { setGlow } from './hidpiCanvas.js'
+
 // Must stay in sync with TOKEN_RADIUS in tokenRenderers.js
 const TOKEN_RADIUS  = 18
 const MISSILE_RADIUS = 8
@@ -63,7 +65,7 @@ export function drawLaserRay(ctx, fromPx, toPx, weaponType, t) {
   // Outer glow pass — wide soft halo
   ctx.globalAlpha = alpha * 0.35
   ctx.shadowColor = glow
-  ctx.shadowBlur  = lerp(28, 6, t)
+  setGlow(ctx, lerp(28, 6, t))
   ctx.strokeStyle = glow
   ctx.lineWidth   = lerp(10, 2, t)
   ctx.setLineDash([])
@@ -75,7 +77,7 @@ export function drawLaserRay(ctx, fromPx, toPx, weaponType, t) {
   // Core beam — bright and sharp
   ctx.globalAlpha = alpha
   ctx.shadowColor = glow
-  ctx.shadowBlur  = lerp(16, 4, t)
+  setGlow(ctx, lerp(16, 4, t))
   ctx.strokeStyle = color
   ctx.lineWidth   = lerp(3.5, 0.8, t)
   ctx.beginPath()
@@ -87,7 +89,7 @@ export function drawLaserRay(ctx, fromPx, toPx, weaponType, t) {
   if (t < 0.4) {
     const coreAlpha = (1 - t / 0.4) * alpha
     ctx.globalAlpha = coreAlpha
-    ctx.shadowBlur  = 4
+    setGlow(ctx, 4)
     ctx.strokeStyle = '#ffffff'
     ctx.lineWidth   = lerp(1.5, 0, t / 0.4)
     ctx.beginPath()
@@ -118,7 +120,7 @@ export function drawImpactBurst(ctx, cx, cy, color, t) {
   ctx.save()
   ctx.globalAlpha = alpha
   ctx.shadowColor = color
-  ctx.shadowBlur  = lerp(8, 2, t)
+  setGlow(ctx, lerp(8, 2, t))
   ctx.strokeStyle = color
   ctx.lineWidth   = lerp(2.5, 0.5, t)
 
@@ -179,7 +181,7 @@ export function drawThrustPlume(ctx, cx, cy, thrustDx, thrustDy, shipColor, t) {
 
   ctx.fillStyle  = grad
   ctx.shadowColor = '#f59e0b'
-  ctx.shadowBlur  = 10
+  setGlow(ctx, 10)
 
   ctx.beginPath()
   ctx.moveTo(cx + perpX * spread, cy + perpY * spread)
@@ -208,7 +210,7 @@ export function drawCriticalFlash(ctx, cx, cy, system, t) {
   ctx.save()
   ctx.globalAlpha = alpha
   ctx.shadowColor = '#ef4444'
-  ctx.shadowBlur  = lerp(20, 4, t)
+  setGlow(ctx, lerp(20, 4, t))
   ctx.strokeStyle = '#ef4444'
   ctx.lineWidth   = width
   ctx.setLineDash([])
@@ -227,7 +229,7 @@ export function drawCriticalFlash(ctx, cx, cy, system, t) {
     const labelAlpha = 1 - t / 0.4
     ctx.globalAlpha = labelAlpha * alpha
     ctx.shadowColor = '#ef4444'
-    ctx.shadowBlur  = 6
+    setGlow(ctx, 6)
     ctx.font        = 'bold 10px monospace'
     ctx.fillStyle   = '#fca5a5'
     ctx.textAlign   = 'center'
@@ -252,7 +254,7 @@ export function drawMissileTrail(ctx, fromPx, toPx, t) {
   ctx.strokeStyle = '#fb923c'
   ctx.lineWidth   = lerp(2.5, 0.5, t)
   ctx.shadowColor = '#f97316'
-  ctx.shadowBlur  = lerp(6, 0, t)
+  setGlow(ctx, lerp(6, 0, t))
   ctx.setLineDash([4, 3])
   ctx.lineDashOffset = t * 20
   ctx.beginPath()
@@ -310,7 +312,7 @@ export function drawMissileLaunch(ctx, cx, cy, t) {
 
   // Expanding ring
   ctx.shadowColor = '#f97316'
-  ctx.shadowBlur  = lerp(16, 2, t)
+  setGlow(ctx, lerp(16, 2, t))
   ctx.strokeStyle = '#fb923c'
   ctx.lineWidth   = lerp(3, 0.5, t)
   ctx.setLineDash([])
@@ -325,7 +327,7 @@ export function drawMissileLaunch(ctx, cx, cy, t) {
     const r1 = r0 + lerp(12, 3, t)
     ctx.strokeStyle = i % 2 === 0 ? '#fbbf24' : '#fb923c'
     ctx.lineWidth   = lerp(2, 0.5, t)
-    ctx.shadowBlur  = lerp(8, 0, t)
+    setGlow(ctx, lerp(8, 0, t))
     ctx.beginPath()
     ctx.moveTo(cx + Math.cos(angle) * r0, cy + Math.sin(angle) * r0)
     ctx.lineTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1)
@@ -345,7 +347,7 @@ export function drawMissileLaunch(ctx, cx, cy, t) {
   if (t < 0.45) {
     ctx.globalAlpha    = (1 - t / 0.45) * alpha
     ctx.shadowColor    = '#f97316'
-    ctx.shadowBlur     = 8
+    setGlow(ctx, 8)
     ctx.font           = 'bold 10px monospace'
     ctx.fillStyle      = '#fed7aa'
     ctx.textAlign      = 'center'
@@ -374,7 +376,7 @@ export function drawShipDestroyed(ctx, cx, cy, t) {
     ctx.globalAlpha = (1 - ft) * 0.9
     ctx.fillStyle   = '#ffffff'
     ctx.shadowColor = '#ffffff'
-    ctx.shadowBlur  = 30
+    setGlow(ctx, 30)
     ctx.beginPath()
     ctx.arc(cx, cy, lerp(TOKEN_RADIUS, TOKEN_RADIUS * 2.8, ft), 0, Math.PI * 2)
     ctx.fill()
@@ -385,7 +387,7 @@ export function drawShipDestroyed(ctx, cx, cy, t) {
   const alpha1 = Math.pow(1 - t, 1.2)
   ctx.globalAlpha = alpha1
   ctx.shadowColor = '#f97316'
-  ctx.shadowBlur  = lerp(28, 4, t)
+  setGlow(ctx, lerp(28, 4, t))
   ctx.strokeStyle = '#fb923c'
   ctx.lineWidth   = lerp(5, 0.5, t)
   ctx.setLineDash([])
@@ -402,7 +404,7 @@ export function drawShipDestroyed(ctx, cx, cy, t) {
     ctx.strokeStyle = '#fbbf24'
     ctx.lineWidth   = lerp(3, 0.5, t2)
     ctx.shadowColor = '#f59e0b'
-    ctx.shadowBlur  = lerp(14, 2, t2)
+    setGlow(ctx, lerp(14, 2, t2))
     ctx.beginPath()
     ctx.arc(cx, cy, r2, 0, Math.PI * 2)
     ctx.stroke()
@@ -410,7 +412,7 @@ export function drawShipDestroyed(ctx, cx, cy, t) {
 
   // Debris particles — 14 fragments
   const debrisAlpha = Math.pow(1 - t, 1.4)
-  ctx.shadowBlur = 4
+  setGlow(ctx, 4)
   for (let i = 0; i < 14; i++) {
     const angle     = (i / 14) * Math.PI * 2 + i * 0.35
     const radFactor = (((i * 5 + 2) % 7) / 7) * 0.55 + 0.45
@@ -429,7 +431,7 @@ export function drawShipDestroyed(ctx, cx, cy, t) {
   if (t < 0.4) {
     ctx.globalAlpha  = (1 - t / 0.4) * Math.pow(1 - t, 1.2)
     ctx.shadowColor  = '#ef4444'
-    ctx.shadowBlur   = 8
+    setGlow(ctx, 8)
     ctx.font         = 'bold 11px monospace'
     ctx.fillStyle    = '#fca5a5'
     ctx.textAlign    = 'center'
@@ -458,7 +460,7 @@ export function drawSensorLockRing(ctx, fromPx, toPx, timestamp) {
   ctx.lineWidth    = 1.5
   ctx.globalAlpha  = 0.65
   ctx.shadowColor  = '#22d3ee'
-  ctx.shadowBlur   = 4
+  setGlow(ctx, 4)
   ctx.setLineDash([5, 4])
   ctx.lineDashOffset = -dashOffset
   ctx.beginPath()
@@ -470,7 +472,7 @@ export function drawSensorLockRing(ctx, fromPx, toPx, timestamp) {
   // Pulsing ring around target
   const pulse = Math.sin(timestamp / 320) * 0.2 + 0.8
   ctx.globalAlpha  = pulse * 0.75
-  ctx.shadowBlur   = 6
+  setGlow(ctx, 6)
   ctx.setLineDash([3, 2])
   ctx.beginPath()
   ctx.arc(toPx.x, toPx.y, TOKEN_RADIUS + 9, 0, Math.PI * 2)
@@ -491,7 +493,7 @@ export function drawEvasiveAura(ctx, cx, cy, timestamp) {
 
   ctx.save()
   ctx.shadowColor = '#facc15'
-  ctx.shadowBlur  = 18 * pulse
+  setGlow(ctx, 18 * pulse)
   ctx.strokeStyle = `rgba(250,204,21,${0.55 * pulse})`
   ctx.lineWidth   = 2.5
   ctx.setLineDash([])
@@ -539,7 +541,7 @@ export function drawDogfightAlert(ctx, cx, cy, timestamp) {
   ctx.save()
   ctx.globalAlpha  = pulse
   ctx.shadowColor  = '#f97316'
-  ctx.shadowBlur   = 10
+  setGlow(ctx, 10)
   ctx.font         = 'bold 11px monospace'
   ctx.fillStyle    = '#fdba74'
   ctx.textAlign    = 'center'
@@ -575,7 +577,7 @@ export function drawIonBurst(ctx, cx, cy, t) {
   ctx.strokeStyle = '#93c5fd'
   ctx.lineWidth   = ringWidth + 4
   ctx.shadowColor = '#60a5fa'
-  ctx.shadowBlur  = 12
+  setGlow(ctx, 12)
   ctx.beginPath()
   ctx.arc(cx, cy, radius, 0, Math.PI * 2)
   ctx.stroke()
@@ -583,7 +585,7 @@ export function drawIonBurst(ctx, cx, cy, t) {
   ctx.globalAlpha = alpha * 0.85
   ctx.strokeStyle = '#60a5fa'
   ctx.lineWidth   = ringWidth
-  ctx.shadowBlur  = 6
+  setGlow(ctx, 6)
   ctx.beginPath()
   ctx.arc(cx, cy, radius, 0, Math.PI * 2)
   ctx.stroke()
@@ -614,7 +616,7 @@ export function drawIonAura(ctx, cx, cy, timestamp) {
   ctx.strokeStyle = '#60a5fa'
   ctx.lineWidth   = 2
   ctx.shadowColor = '#3b82f6'
-  ctx.shadowBlur  = 8
+  setGlow(ctx, 8)
   ctx.setLineDash([5, 3])
   ctx.beginPath()
   ctx.arc(cx, cy, TOKEN_RADIUS + 5, 0, Math.PI * 2)

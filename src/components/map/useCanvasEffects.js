@@ -28,6 +28,7 @@ import {
   drawIonBurst,
   drawIonAura,
 } from './effectRenderers.js'
+import { clearCanvas, observeCanvasSize } from './hidpiCanvas.js'
 
 const HEX_SIZE = 32  // must match useCanvasRenderer.js
 
@@ -210,7 +211,7 @@ export function useCanvasEffects({ effectsCanvasRef, offset, zoom }) {
 
     function frame(timestamp) {
       const ctx = canvas.getContext('2d')
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      clearCanvas(ctx, canvas)
 
       const drained = drainEffects()
       if (drained.length > 0) activeRef.current.push(...drained)
@@ -241,11 +242,6 @@ export function useCanvasEffects({ effectsCanvasRef, offset, zoom }) {
   useEffect(() => {
     const canvas = effectsCanvasRef.current
     if (!canvas) return
-    const observer = new ResizeObserver(() => {
-      canvas.width  = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-    })
-    observer.observe(canvas)
-    return () => observer.disconnect()
+    return observeCanvasSize(canvas)
   }, [effectsCanvasRef])
 }

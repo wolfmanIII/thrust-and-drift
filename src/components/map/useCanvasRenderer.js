@@ -19,6 +19,7 @@ import {
   drawMissileToken,
 } from './tokenRenderers.js'
 import { drawObstacleLayer } from './obstacleRenderers.js'
+import { clearCanvas, observeCanvasSize } from './hidpiCanvas.js'
 
 // === RANGE BAND RINGS ===
 
@@ -279,8 +280,9 @@ export function useCanvasRenderer({ canvasRef, offset, zoom, mouseHexRef }) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const { width, height } = canvas
-    ctx.clearRect(0, 0, width, height)
+    // Logical (CSS px) size — the backing store is scaled by devicePixelRatio
+    const { offsetWidth: width, offsetHeight: height } = canvas
+    clearCanvas(ctx, canvas)
 
     // --- Layer 1: Hex grid ---
     drawGrid(ctx, width, height, offset.current, zoom.current)
@@ -384,17 +386,11 @@ export function useCanvasRenderer({ canvasRef, offset, zoom, mouseHexRef }) {
     return () => canvas.removeEventListener('map:redraw', handler)
   }, [canvasRef, render])
 
-  // Resize observer — redraw when canvas dimensions change
+  // Keep the backing store in sync with CSS size and DPR, then redraw
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
-    const observer = new ResizeObserver(() => {
-      canvas.width = canvas.offsetWidth
-      canvas.height = canvas.offsetHeight
-      render()
-    })
-    observer.observe(canvas)
-    return () => observer.disconnect()
+    return observeCanvasSize(canvas, render)
   }, [canvasRef, render])
 
   // rAF animation loop — active during dogfight pulse, current actor pulse, or movement animation
