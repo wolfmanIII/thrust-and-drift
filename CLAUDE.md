@@ -68,7 +68,7 @@ Local VTT lite (Virtual Tabletop) for Mongoose Traveller 2e space combat. Implem
 
 ## AVAILABLE TOOLING — codegraph
 
-- **codegraph**: CLI-only code intelligence graph for this repo (initialized, NOT registered as an MCP server — no hook/tool overhead). Index lives in `.codegraph/` (gitignored), auto-syncs on `codegraph sync`/via daemon.
+- **codegraph**: code intelligence graph for this repo, available as CLI and as a user-level MCP server (`codegraph_explore`). Index lives in `.codegraph/` (gitignored), auto-syncs on `codegraph sync`/via daemon.
 - DEFAULT to it over Grep/find/sed for structure or relationship questions — don't fall back to grep habit. Concretely: "who calls/uses X" → `callers`/`callees`, "what tests cover this file" → `affected`, "where is X" → `query`/`node`, not `grep -rn`.
   - `codegraph query <search>` — find a symbol
   - `codegraph explore <query...>` — relevant symbols' source + call paths in one shot
@@ -82,5 +82,5 @@ Local VTT lite (Virtual Tabletop) for Mongoose Traveller 2e space combat. Implem
   - `codegraph implementations <symbol>` — types implementing/extending a class
 - Maintenance: `codegraph sync` (incremental), `codegraph index` (full rebuild — run after a codegraph upgrade, `status` warns when the index was built by an older engine), `codegraph status`, `codegraph unlock` (stale lock).
 - Limitation: Zustand store actions defined inside `create()` (e.g. `fireBoarderCanister`) are not indexed as symbols — use text search for those.
-- Never run `codegraph install` (registers MCP) — CLI-only by choice.
-- Run via Bash (`codegraph <command>`), not as an MCP tool.
+- MCP is registered at user level: don't run `codegraph install` inside this repo (it would add project-level config).
+- Use `codegraph_explore` when the MCP tool is available, otherwise Bash (`codegraph <command>`).
