@@ -19,6 +19,15 @@ export function LegalFooter() {
           </a>
           . Copyright 1977–2025 Mongoose Publishing. Non-commercial use only.
           {' '}
+          <a
+            href="https://nav-fi-3.space/thrust-and-drift"
+            target="_blank"
+            rel="noreferrer"
+            className="underline hover:text-slate-200 transition-colors"
+          >
+            Nav-Fi³
+          </a>
+          {' '}
           <button
             onClick={() => setShowAbout(true)}
             className="underline hover:text-slate-200 transition-colors"
